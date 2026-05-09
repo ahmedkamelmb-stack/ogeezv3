@@ -1,0 +1,16 @@
+{
+  "$schema": "https://tokens.studio/schemas/tokens.json",
+  "texture": {
+    "grainFine": { "value": "assets/textures/grain-fine.png", "type": "asset" },
+    "grainCoarse": { "value": "assets/textures/grain-coarse.png", "type": "asset" },
+    "tape": { "value": "assets/textures/tape-edge.png", "type": "asset" },
+    "paper": { "value": "assets/textures/paper-fiber.png", "type": "asset" },
+    "scanline": { "value": "assets/textures/scanline.png", "type": "asset" }
+  },
+  "opacity": {
+    "subtle": { "value": "0.06", "type": "opacity" },
+    "default": { "value": "0.12", "type": "opacity" },
+    "zine": { "value": "0.20", "type": "opacity" }
+  }
+}
+

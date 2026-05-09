@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / local preview
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-lock.yaml
+
+# Generated exports
+dist/
+build/
+exports/
+*.log
+
+# Heavy source assets stay in the private master kit, not this Claude ingest repo
+*.ai
+*.psd
+*.key
+*.numbers
+*.zip
+*.mov
+*.mp4
+*.prores
+

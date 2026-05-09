@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L10 — Idea-First Opener (V3)</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  /* Layout L10 — the repeat-client deck slide 1
+     Per brand voice v5 manifesto + INSTRUCTIONS §12: every deck from 2026-05 forward opens with the idea, not the studio.
+     One line. One image. No studio chrome on slide 1. */
+
+  body {
+    margin: 0;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: var(--font-latin);
+  }
+
+  .slide {
+    width: 1920px;
+    height: 1080px;
+    transform: scale(0.5);
+    transform-origin: center;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .slide__idea {
+    padding: var(--space-24);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .slide__idea-eyebrow {
+    font-size: var(--font-size-caption);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--color-fg-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .slide__idea-headline {
+    font-size: 88px;
+    line-height: 0.95;
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--tracking-display);
+    margin: 0;
+  }
+
+  .slide__idea-headline .accent {
+    color: var(--color-emphasis);
+  }
+
+  .slide__idea-bilingual {
+    font-family: var(--font-arabic);
+    direction: rtl;
+    font-size: 60px;
+    line-height: var(--line-height-arabic-tight);
+    font-weight: var(--font-weight-bold);
+    margin-top: var(--space-6);
+    color: var(--color-fg);
+  }
+
+  .slide__idea-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--font-size-caption);
+    color: var(--color-fg-muted);
+  }
+
+  .slide__visual {
+    background: var(--color-emphasis);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* The mouth lives here — bleeding off-edge per Move #1 (corpus visual signature) */
+  .slide__mouth {
+    width: 130%;
+    transform: translateX(15%);
+  }
+
+  /* No footer chrome on slide 1 (idea-first rule) */
+
+  /* Posture-2: 11-section template variant exists at L1; this is L10 explicitly */
+  .posture-tag {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    font-family: var(--font-latin-mono);
+    font-size: 10px;
+    color: rgba(0,0,0,0.3);
+    letter-spacing: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="slide" data-context="house" data-sub-brand="ogeez">
+
+    <span class="posture-tag">L10 · IDEA-FIRST · client.status=repeat</span>
+
+    <div class="slide__idea">
+      <div>
+        <div class="slide__idea-eyebrow">For Zain · Shabab Revamp · 2026</div>
+        <h1 class="slide__idea-headline">
+          On your terms.<br>
+          <span class="accent">Literally.</span>
+        </h1>
+        <div class="slide__idea-bilingual">على كيفك. حرفياً.</div>
+      </div>
+
+      <div class="slide__idea-meta">
+        <span>OGeeZ Studios · الشلة الأصلية</span>
+        <span>Cairo + Riyadh · 9 May 2026</span>
+      </div>
+    </div>
+
+    <div class="slide__visual">
+      <!-- Parametric mouth, in resting state, on a green flood that matches the brand emphasis -->
+      <svg class="slide__mouth ogz-mouth"
+           viewBox="0 0 800 700"
+           data-state="resting"
+           data-treatment="flat"
+           style="--mouth-lip: #000000;"
+           aria-label="OGeeZ mouth">
+        <!-- Inline simplified mouth (full version in assets/mouth/parametric.svg) -->
+        <path d="M 200 200 Q 300 130 400 130 Q 500 130 600 200 Q 700 250 680 360 Q 650 450 580 500 Q 500 560 400 560 Q 300 560 220 500 Q 150 450 120 360 Q 100 250 200 200 Z" fill="#000"/>
+        <path d="M 220 240 Q 320 180 400 180 Q 480 180 580 240 Q 600 290 570 340 L 230 340 Q 200 290 220 240 Z" fill="#000"/>
+        <rect x="240" y="240" width="320" height="55" fill="#FFF"/>
+        <rect x="455" y="240" width="55" height="55" fill="#E602BB"/>
+        <path d="M 280 270 L 480 280 L 510 290 L 480 300 L 280 290 Z M 380 240 L 400 270 L 380 270 Z M 380 300 L 400 280 L 380 320 Z" fill="#000"/>
+        <path d="M 250 360 Q 400 380 550 360 Q 540 460 400 470 Q 260 460 250 360 Z" fill="#E33A1F"/>
+        <path d="M 240 460 L 560 460 L 540 500 L 260 500 Z" fill="#FFF"/>
+        <path d="M 530 215 L 545 245 L 575 250 L 545 255 L 530 285 L 515 255 L 485 250 L 515 245 Z" fill="#000"/>
+        <ellipse cx="60" cy="260" rx="40" ry="8" fill="#000"/>
+        <ellipse cx="35" cy="320" rx="55" ry="9" fill="#000"/>
+        <ellipse cx="55" cy="380" rx="35" ry="7" fill="#000"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

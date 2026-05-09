@@ -1,0 +1,21 @@
+{
+  "name": "ogeez-design-system",
+  "version": "3.0.0",
+  "private": true,
+  "description": "OGeez Design System V3 — restraint-aligned reset. Manifesto-driven, V2 architecture preserved, deployment philosophy re-skinned per v5 brand reset.",
+  "scripts": {
+    "preview": "python -m http.server 4173",
+    "repo:summary": "git status --short"
+  },
+  "keywords": [
+    "ogeez",
+    "design-system",
+    "brand",
+    "claude-design",
+    "bilingual",
+    "motion",
+    "v3",
+    "restraint"
+  ],
+  "license": "UNLICENSED"
+}

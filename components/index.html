@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGeez V3 — Component Showcase</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin:0; background: var(--color-primitive-paper); color: var(--color-primitive-ink); font-family: var(--font-latin); padding: var(--space-12); }
+  h1 { font-size: 48px; font-weight: 900; margin: 0 0 var(--space-2); letter-spacing: 0; }
+  h1 .accent { color: var(--color-primitive-signal); }
+  .lede { font-size: 18px; color: var(--color-primitive-neutral-cool); max-width:680px; margin: 0 0 var(--space-16); line-height: 1.5; }
+  h2 { font-size: 24px; font-weight: 700; margin: var(--space-16) 0 var(--space-6); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-primitive-neutral-warm); }
+  h3 { font-size: 14px; color: var(--color-primitive-neutral-cool); text-transform: uppercase; letter-spacing: 1px; margin: var(--space-6) 0 var(--space-2); font-weight: 700; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6); }
+  .card { background: var(--color-primitive-paper); border: 1px solid var(--color-primitive-neutral-warm); border-radius: var(--radius-lg); overflow: hidden; }
+  .card__art { aspect-ratio: 16/9; background:#fff; display:flex; align-items:center; justify-content:center; padding: var(--space-6); }
+  .card__art svg { max-width: 80%; max-height: 80%; }
+  .card__meta { padding: var(--space-4); }
+  .card__name { font-size: 13px; font-weight:700; margin: 0 0 4px; }
+  .card__desc { font-size: 12px; color: var(--color-primitive-neutral-cool); margin: 0; line-height: 1.4; }
+
+  /* Color swatches */
+  .swatches { display:grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+  .swatch { padding: var(--space-4); border-radius: var(--radius-md); font-size: 10px; font-family: var(--font-latin-mono); display:flex; flex-direction: column; gap: 4px; min-height: 100px; justify-content: flex-end; }
+
+  /* Mouth grid */
+  .mouth-grid { display:grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+  .mouth-cell { aspect-ratio: 1; background:#fff; border-radius: var(--radius-md); padding: var(--space-2); display:flex; align-items:center; justify-content:center; }
+
+  /* Type ladder */
+  .type-row { display:grid; grid-template-columns: 100px 1fr 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px dashed var(--color-primitive-neutral-warm); }
+  .type-row__label { font-size:10px; font-family: var(--font-latin-mono); color: var(--color-primitive-neutral-cool); }
+  .type-row__en { font-family: var(--font-latin); color: var(--color-primitive-ink); }
+  .type-row__ar { font-family: var(--font-arabic); color: var(--color-primitive-ink); direction: rtl; text-align: right; }
+
+  /* Diamond */
+  .diamond {
+    display:inline-block; width: 0.5em; height: 0.5em; margin: 0 0.5em;
+    background: var(--color-primitive-ink); transform: rotate(45deg); vertical-align: middle;
+  }
+
+  /* Sting demo box */
+  .sting { background: var(--color-primitive-void-black); aspect-ratio: 16/9; display:flex; align-items:center; justify-content:center; border-radius: var(--radius-lg); position: relative; overflow:hidden; }
+  .sting__label { position:absolute; bottom: var(--space-2); right: var(--space-2); font-family: var(--font-latin-mono); font-size: 10px; color: var(--color-primitive-neutral-warm); }
+
+  .tag { display:inline-block; padding: 2px 8px; background: var(--color-primitive-neutral-warm); color: var(--color-primitive-ink); border-radius: var(--radius-pill); font-size: 10px; font-family: var(--font-latin-mono); margin-left: 8px; vertical-align: middle; }
+
+  footer { margin-top: var(--space-24); padding-top: var(--space-6); border-top: 1px solid var(--color-primitive-neutral-warm); font-size: 12px; color: var(--color-primitive-neutral-cool); }
+</style>
+</head>
+<body>
+
+<h1>OGeez <span class="accent">V3</span></h1>
+<p class="lede">A Cairo + Riyadh studio held to one bar. Bilingual, idea-native. The component showcase. Open <code>../README.md</code> for the full system, <code>../docs/manifesto.md</code> for the spine.</p>
+
+<!-- ───────────────────── COLOR ───────────────────── -->
+<h2>Color — V3 placeholder palette + mouth library + tier palettes</h2>
+<p class="lede" style="font-size:14px;">House palette is placeholder pending designer pass. Mouth library is a technical asset (deploy sparingly). On-camera tier palettes carry from V2 architecture.</p>
+
+<h3>House (placeholder, pending designer)</h3>
+<div class="swatches">
+  <div class="swatch" style="background:#FAF7F2; color:#0A0A0A; border:1px solid var(--color-primitive-neutral-warm);"><span>Paper</span><span>Warm white</span><span>#FAF7F2</span></div>
+  <div class="swatch" style="background:#0A0A0A; color:#FAF7F2;"><span>Ink</span><span>Near-black</span><span>#0A0A0A</span></div>
+  <div class="swatch" style="background:#B8B0A8; color:#0A0A0A;"><span>Neutral</span><span>Warm</span><span>#B8B0A8</span></div>
+  <div class="swatch" style="background:#4A4842; color:#FAF7F2;"><span>Neutral</span><span>Cool</span><span>#4A4842</span></div>
+  <div class="swatch" style="background:#5A6B4A; color:#FAF7F2;"><span>Signal</span><span>Muted olive</span><span>#5A6B4A</span></div>
+  <div class="swatch" style="background:#8B2E2E; color:#FAF7F2;"><span>Refuse</span><span>Deep wine</span><span>#8B2E2E</span></div>
+</div>
+
+<h3>Archived V2 house palette <span class="tag">archived</span></h3>
+<p style="font-size:12px;color:var(--color-primitive-neutral-cool);margin:0 0 var(--space-2);">Legal reference only — never deployed in V3. Kept in <code>tokens.css</code> as <code>--color-archived-*</code>.</p>
+<div class="swatches">
+  <div class="swatch" style="background:#33EB05; color:#000;"><span>Archived</span><span>Electric Green</span><span>#33EB05</span></div>
+  <div class="swatch" style="background:#3349EB; color:#fff;"><span>Archived</span><span>Electric Ultramarine</span><span>#3349EB</span></div>
+  <div class="swatch" style="background:#E602BB; color:#fff;"><span>Archived</span><span>Epink</span><span>#E602BB</span></div>
+</div>
+
+<h3>Mouth library (technical asset, deploy sparingly)</h3>
+<div class="swatches">
+  <div class="swatch" style="background:#33EB05; color:#000;"><span>Mouth</span><span>Green</span><span>#33EB05</span></div>
+  <div class="swatch" style="background:#000; color:#fff;"><span>Mouth</span><span>Black</span><span>#000000</span></div>
+  <div class="swatch" style="background:#F59A1F; color:#000;"><span>Mouth</span><span>Orange</span><span>#F59A1F</span></div>
+  <div class="swatch" style="background:#E602BB; color:#fff;"><span>Mouth</span><span>Epink</span><span>#E602BB</span></div>
+  <div class="swatch" style="background:#28D9A8; color:#000;"><span>Mouth</span><span>Mint</span><span>#28D9A8</span></div>
+  <div class="swatch" style="background:#1FBDFF; color:#000;"><span>Mouth</span><span>Sky Blue</span><span>#1FBDFF</span></div>
+  <div class="swatch" style="background:#C4B560; color:#000;"><span>Mouth</span><span>Olive</span><span>#C4B560</span></div>
+  <div class="swatch" style="background:#3349EB; color:#fff;"><span>Mouth</span><span>Blue</span><span>#3349EB</span></div>
+  <div class="swatch" style="background:#FFD500; color:#000;"><span>Mouth</span><span>Yellow</span><span>#FFD500</span></div>
+  <div class="swatch" style="background:#F5BEB7; color:#000;"><span>Mouth</span><span>Coral</span><span>#F5BEB7</span></div>
+  <div class="swatch" style="background:#E8D6A0; color:#000;"><span>Mouth</span><span>Cream</span><span>#E8D6A0</span></div>
+  <div class="swatch" style="background:#BFBFBF; color:#000;"><span>Mouth</span><span>Grey</span><span>#BFBFBF</span></div>
+</div>
+
+<!-- ───────────────────── PARAMETRIC MOUTH ───────────────────── -->
+<h2>Parametric mouth — 12 skins from 1 SVG (deploy sparingly)</h2>
+<p class="lede" style="font-size:14px;">Technical asset preserved from V2 architecture. Never headline. Use as discipline mark in moments where personality is invited.</p>
+<div class="mouth-grid">
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#33EB05;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#000000;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#F59A1F;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#E602BB;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#28D9A8;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#1FBDFF;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#C4B560;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#3349EB;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#FFD500;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#F5BEB7;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#E8D6A0;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+  <div class="mouth-cell"><svg viewBox="0 0 800 700" style="--mouth-lip:#BFBFBF;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg></div>
+</div>
+
+<!-- ───────────────────── MOTION STATES ───────────────────── -->
+<h2>Motion states — held, observational</h2>
+<p class="lede" style="font-size:14px;">Six states (technical asset). Default is `resting`. Other states are deliberate, not default.</p>
+<div class="grid">
+  <div class="card">
+    <div class="card__art" id="sting-resting">
+      <svg viewBox="0 0 800 700" data-state="resting" data-treatment="flat" style="--mouth-lip:#0A0A0A;width:100%" class="ogz-mouth"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+    </div>
+    <div class="card__meta">
+      <p class="card__name">resting (default)</p>
+      <p class="card__desc">Closed-position. Use for static placements.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__art" id="sting-shouting">
+      <svg viewBox="0 0 800 700" class="ogz-mouth shouting-demo" style="--mouth-lip:#0A0A0A;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+    </div>
+    <div class="card__meta">
+      <p class="card__name">shouting (technical)</p>
+      <p class="card__desc">Three shout-lines emit, staggered 80ms each. Total 320ms.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__art" id="sting-cycling">
+      <svg viewBox="0 0 800 700" class="ogz-mouth cycling-demo" style="width:100%"><use href="#mouth-anatomy"/></svg>
+    </div>
+    <div class="card__meta">
+      <p class="card__name">cycling (technical)</p>
+      <p class="card__desc">Lip color cycles through library. 1.2s. Section-divider sting only.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__art" id="sting-bleeding">
+      <svg viewBox="0 0 800 700" class="ogz-mouth bleeding-demo" style="--mouth-lip:#0A0A0A;width:100%"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+    </div>
+    <div class="card__meta">
+      <p class="card__name">bleeding (technical)</p>
+      <p class="card__desc">Mouth pans 30% past edge. Held 1.2s pull.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── BILINGUAL TYPE ───────────────────── -->
+<h2>Bilingual type — Arabic + English at equal optical weight</h2>
+<div>
+  <div class="type-row">
+    <div class="type-row__label">DISPLAY</div>
+    <div class="type-row__en" style="font-size:48px; font-weight:900; line-height:1;">There is a bar.<span class="diamond"></span></div>
+    <div class="type-row__ar" style="font-size:48px; font-weight:900; line-height:1.2;">في مستوى.</div>
+  </div>
+  <div class="type-row">
+    <div class="type-row__label">H1</div>
+    <div class="type-row__en" style="font-size:32px; font-weight:700; line-height:1.15;">Attention, not volume.</div>
+    <div class="type-row__ar" style="font-size:32px; font-weight:700; line-height:1.4;">الانتباه، مش الحجم.</div>
+  </div>
+  <div class="type-row">
+    <div class="type-row__label">BODY</div>
+    <div class="type-row__en" style="font-size:16px; line-height:1.45;">We build for attention, not volume. We let the image carry what the copy withholds.</div>
+    <div class="type-row__ar" style="font-size:16px; line-height:1.7;">بنبني على الانتباه، مش الحجم. الصورة بتشيل اللي الكلام بيخبّيه.</div>
+  </div>
+  <div class="type-row">
+    <div class="type-row__label">CAPTION</div>
+    <div class="type-row__en" style="font-size:13px; color:var(--color-primitive-neutral-cool);">Cairo + Riyadh · 10 May 2026</div>
+    <div class="type-row__ar" style="font-size:13px; color:var(--color-primitive-neutral-cool);">القاهرة + الرياض · ١٠ مايو ٢٠٢٦</div>
+  </div>
+</div>
+
+<!-- ───────────────────── CONTEXT SKINS ───────────────────── -->
+<h2>Six contexts — pick before generating</h2>
+<div class="grid">
+  <div class="card" data-context="house"><div class="card__art" style="background:#FAF7F2;"><strong style="color:#0A0A0A;font-size:36px;">house</strong></div><div class="card__meta"><p class="card__name">house (default)</p><p class="card__desc">OGeez-self decks, social, stationery. Restraint palette.</p></div></div>
+  <div class="card" data-context="house-dark"><div class="card__art" style="background:#0A0A0A;"><strong style="color:#FAF7F2;font-size:36px;">house-dark</strong></div><div class="card__meta"><p class="card__name">house-dark</p><p class="card__desc">Dark-grounded house surfaces.</p></div></div>
+  <div class="card" data-context="film"><div class="card__art" style="background:#000;"><strong style="color:#fff;font-size:36px;font-weight:300;">film</strong></div><div class="card__meta"><p class="card__name">film — OGeez Presents</p><p class="card__desc">Mabeen, الشلة, festivals. Austere. Per-film bespoke under fixed wordmark (A24-precedent).</p></div></div>
+  <div class="card" data-context="oncamera-corporate"><div class="card__art" style="background:#F5F1EA;"><strong style="color:#000;font-size:36px;">corporate</strong></div><div class="card__meta"><p class="card__name">oncamera-corporate</p><p class="card__desc">Banks, govt, B2B. Restrained black + warm taupe.</p></div></div>
+  <div class="card" data-context="oncamera-consumer"><div class="card__art" style="background:#fff;"><strong style="color:#FF3D2E;font-size:36px;">consumer</strong></div><div class="card__meta"><p class="card__name">oncamera-consumer</p><p class="card__desc">F&amp;B, telco, retail. Saturation up; client palette imported.</p></div></div>
+  <div class="card" data-context="oncamera-heritage"><div class="card__art" style="background:#D4B890;"><strong style="color:#7A1F1F;font-size:36px;">heritage</strong></div><div class="card__meta"><p class="card__name">oncamera-heritage</p><p class="card__desc">National days, anniversaries. Earth tones.</p></div></div>
+</div>
+
+<!-- ───────────────────── STING DEMOS ───────────────────── -->
+<h2>Studio sting variants — OGeez Presents</h2>
+<div class="grid">
+  <div class="sting" data-context="film">
+    <svg viewBox="0 0 800 700" style="width:120px;--mouth-lip:#fff;"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+    <span class="sting__label">festival · 4s · silent</span>
+  </div>
+  <div class="sting" style="background:#000;">
+    <div style="text-align:center;">
+      <svg viewBox="0 0 800 700" style="width:120px;--mouth-lip:#fff;"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+      <div style="color:#fff;font-size:14px;font-weight:300;margin-top:8px;">OGeez Presents</div>
+    </div>
+    <span class="sting__label">theatrical · 8s · scored</span>
+  </div>
+  <div class="sting" style="background:#FAF7F2;">
+    <svg viewBox="0 0 800 700" style="width:120px;--mouth-lip:#0A0A0A;"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+    <span class="sting__label" style="color:#4A4842;">streaming · 3s · optional sound</span>
+  </div>
+  <div class="sting" style="background:#000; aspect-ratio: 9/16;">
+    <svg viewBox="0 0 800 700" style="width:80px;--mouth-lip:#fff;"><use href="#mouth-anatomy" fill="var(--mouth-lip)"/></svg>
+    <span class="sting__label">social-trim · 1.2s · vertical</span>
+  </div>
+</div>
+
+<!-- ───────────────────── DECK LAYOUTS PREVIEW ───────────────────── -->
+<h2>14 deck layouts — see <code>components/deck-*.html</code></h2>
+<p class="lede" style="font-size:14px;">L1–L9 carry from V1; L10–L14 from V2 architecture; V3 keeps all 14 with restraint-aligned reskin.</p>
+
+<footer>
+  OGeez V3 · 2026-05-10 · For Claude Design ingest at https://claude.ai/design
+  <br>
+  <em>Look less designed, not more. Attention, not volume.</em>
+</footer>
+
+<!-- ───────────────────── REUSABLE MOUTH ANATOMY ───────────────────── -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mouth-anatomy" viewBox="0 0 800 700">
+    <path d="M 200 200 Q 300 130 400 130 Q 500 130 600 200 Q 700 250 680 360 Q 650 450 580 500 Q 500 560 400 560 Q 300 560 220 500 Q 150 450 120 360 Q 100 250 200 200 Z"/>
+    <g>
+      <path d="M 220 240 Q 320 180 400 180 Q 480 180 580 240 Q 600 290 570 340 L 230 340 Q 200 290 220 240 Z" fill="#000"/>
+      <rect x="240" y="240" width="320" height="55" fill="#FFF"/>
+      <rect x="455" y="240" width="55" height="55" fill="#E602BB"/>
+      <path d="M 280 270 L 480 280 L 510 290 L 480 300 L 280 290 Z M 380 240 L 400 270 L 380 270 Z M 380 300 L 400 280 L 380 320 Z" fill="#000"/>
+      <path d="M 250 360 Q 400 380 550 360 Q 540 460 400 470 Q 260 460 250 360 Z" fill="#E33A1F"/>
+      <path d="M 240 460 L 560 460 L 540 500 L 260 500 Z" fill="#FFF"/>
+      <path d="M 530 215 L 545 245 L 575 250 L 545 255 L 530 285 L 515 255 L 485 250 L 515 245 Z" fill="#000"/>
+      <ellipse cx="60" cy="260" rx="40" ry="8"/>
+      <ellipse cx="35" cy="320" rx="55" ry="9"/>
+      <ellipse cx="55" cy="380" rx="35" ry="7"/>
+      <ellipse cx="270" cy="180" rx="22" ry="14" fill="#FFF" opacity=".95"/>
+      <ellipse cx="540" cy="180" rx="20" ry="12" fill="#FFF" opacity=".95"/>
+    </g>
+  </symbol>
+</svg>
+
+<style>
+  @keyframes shoutlineEmit {
+    0%   { opacity: 0; transform: translateX(20px) scaleX(0.5); }
+    40%  { opacity: 1; transform: translateX(0)   scaleX(1.2); }
+    100% { opacity: 1; transform: translateX(0)   scaleX(1); }
+  }
+  .shouting-demo ellipse[cy="260"] { transform-origin: right center; animation: shoutlineEmit 320ms cubic-bezier(0.2,0,0,1) infinite alternate; }
+  .shouting-demo ellipse[cy="320"] { transform-origin: right center; animation: shoutlineEmit 320ms 80ms cubic-bezier(0.2,0,0,1) infinite alternate; }
+  .shouting-demo ellipse[cy="380"] { transform-origin: right center; animation: shoutlineEmit 320ms 160ms cubic-bezier(0.2,0,0,1) infinite alternate; }
+
+  @keyframes mouthCycle {
+    0%, 100% { fill: #33EB05; }
+    8.3%  { fill: #000000; }
+    16.6% { fill: #F59A1F; }
+    25%   { fill: #E602BB; }
+    33.3% { fill: #28D9A8; }
+    41.6% { fill: #1FBDFF; }
+    50%   { fill: #C4B560; }
+    58.3% { fill: #3349EB; }
+    66.6% { fill: #FFD500; }
+    75%   { fill: #F5BEB7; }
+    83.3% { fill: #E8D6A0; }
+    91.6% { fill: #BFBFBF; }
+  }
+  .cycling-demo { animation: mouthCycle 1200ms linear infinite; }
+  .cycling-demo > use { fill: currentColor; }
+
+  @keyframes bleedPan {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-30%); }
+  }
+  .bleeding-demo { animation: bleedPan 2400ms cubic-bezier(0.4,0,0.2,1) infinite; }
+</style>
+
+</body>
+</html>
